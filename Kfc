@@ -1,4 +1,81 @@
-import React, { useState, useEffect } from "react";
+// 📁 This is the full Vite + React project structure you need for Vercel
+// 👉 Includes: package.json, main.jsx, App.jsx, index.html, Tailwind setup
+// 👉 Just create these files in a folder, push to GitHub, deploy to Vercel
+
+
+// ============================
+// 📄 package.json
+// ============================
+{
+"name": "staffconnect-kfc",
+"version": "1.0.0",
+"private": true,
+"scripts": {
+"dev": "vite",
+"build": "vite build",
+"preview": "vite preview"
+},
+"dependencies": {
+"react": "^18.2.0",
+"react-dom": "^18.2.0"
+},
+"devDependencies": {
+"@vitejs/plugin-react": "^4.0.0",
+"vite": "^5.0.0",
+"tailwindcss": "^3.4.0",
+"autoprefixer": "^10.4.0",
+"postcss": "^8.4.0"
+}
+}
+
+
+// ============================
+// 📄 index.html
+// ============================
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StaffConnect KFC</title>
+</head>
+<body class="bg-[#D70000]">
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
+
+
+// ============================
+// 📄 vite.config.js
+// ============================
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+
+export default defineConfig({
+plugins: [react()],
+});
+
+
+// ============================
+// 📄 postcss.config.js
+// ============================
+export default {
+plugins: {
+tailwindcss: {},
+autoprefixer: {},
+},
+};
+
+
+// ============================
+// 📄 tailwind.config.js
+// ============================
+export default {
+content: ["./index.html", "./src/**/*.{js,jsx}"],
+theme: {
+//import React, { useState, useEffect } from "react";
 
 const API_URL = "https://staffconnect-demo.fly.dev"; // Public demo backend
 
